@@ -36,13 +36,31 @@ label{display:block;font-size:12px;font-weight:700;color:#657168;margin:0 0 5px}
 footer.appfoot{text-align:center;color:var(--muted);font-size:11px;padding:10px}
 @media(min-width:760px){main{padding:20px 22px 60px}.note-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.board-wrap{height:68vh}.pagehead h1{font-size:33px}}
 @media(max-width:420px){.brand{font-size:23px}.head-actions button{padding:8px;font-size:11px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat strong{font-size:18px}.note-grid{grid-template-columns:1fr}.row{gap:7px}}
+
+nav{position:sticky;top:78px;z-index:15;background:var(--bg);padding:8px 0 12px;scroll-snap-type:x proximity}
+.tab{display:flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:12px;padding:10px 12px}
+.tab span{font-size:17px;line-height:1;color:inherit;font-weight:800}
+.tab.active{box-shadow:0 4px 12px #173d3122}
+.head-actions{flex-wrap:wrap;justify-content:flex-end}
+.board-label{font-size:10px;letter-spacing:1.5px;color:#64746a;margin-right:auto}
+#topicVisualWrap{height:68vh;min-height:460px;max-height:780px;background-color:#f5f7f3;background-image:linear-gradient(#dce4dc 1px,transparent 1px),linear-gradient(90deg,#dce4dc 1px,transparent 1px),linear-gradient(#eaf0e9 1px,transparent 1px),linear-gradient(90deg,#eaf0e9 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;border:1px solid #d8e1d8;box-shadow:inset 0 0 50px #dfe8df55}
+#linkBoard{width:3200px;height:2200px}
+#linkEdges line{stroke:#91a69a;stroke-width:3;stroke-linecap:round}
+#linkNodes .node{width:205px;min-height:100px;padding:15px;border-radius:15px;box-shadow:0 9px 24px #193b271b;background:#fff;border:1px solid #dbe5dc}
+#linkNodes .node.root{width:220px;background:linear-gradient(145deg,#173d31,#2d6650);border:1px solid #c4a76b;color:white;box-shadow:0 12px 28px #173d3130}
+#linkNodes .node.root small{color:#d9e5db}
+#linkNodes .node:not(.root){border-top:4px solid #c4a76b}
+#linkNodes .node strong{font-size:14px;line-height:1.35}
+#linkNodes .node a{display:inline-block;margin-top:10px;padding:5px 8px;border-radius:7px;background:#edf3ed;text-decoration:none;font-weight:700}
+.board-tools{align-items:center}
+@media(max-width:600px){header{padding-left:12px;padding-right:12px}.head{align-items:flex-start}.brand{font-size:21px}.head-actions{max-width:58%;gap:5px}.head-actions button{font-size:10px;padding:7px 8px}nav{top:75px}.tab{font-size:12px;padding:9px 10px}#topicVisualWrap{height:62vh;min-height:420px}}
 </style>
 </head>
 <body>
-<header><div class="head"><div class="brand">Meu Painel<small>organização pessoal</small></div><div class="head-actions"><button id="installBtn" hidden>Instalar app</button><button id="exportBtn">Backup</button><button id="importBtn">Importar</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></div></header>
+<header><div class="head"><div class="brand">Meu Painel<small>organização pessoal</small></div><div class="head-actions"><button id="installBtn" hidden>＋ Instalar</button><button id="updateBtn" type="button">↻ Atualizar</button><button id="exportBtn">↓ Backup</button><button id="importBtn">↑ Importar</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></div></header>
 <main>
 <nav>
-<button class="tab active" data-tab="inicio">Visão geral</button><button class="tab" data-tab="acoes">Agenda</button><button class="tab" data-tab="caixa">Financeiro</button><button class="tab" data-tab="notas">Notas</button><button class="tab" data-tab="mapa">Mapa mental</button><button class="tab" data-tab="links">Teia de links</button>
+<button class="tab active" data-tab="inicio"><span>⌂</span> Início</button><button class="tab" data-tab="acoes"><span>▦</span> Agenda</button><button class="tab" data-tab="caixa"><span>R$</span> Financeiro</button><button class="tab" data-tab="notas"><span>▤</span> Notas</button><button class="tab" data-tab="mapa"><span>⌘</span> Mapa mental</button><button class="tab" data-tab="links"><span>⌁</span> Teia de links</button>
 </nav>
 <section class="panel active" id="inicio">
  <div class="pagehead"><div><h1>Seu espaço</h1><p id="todayLabel"></p></div></div>
@@ -93,7 +111,7 @@ footer.appfoot{text-align:center;color:var(--muted);font-size:11px;padding:10px}
  <div class="pagehead"><div><h1>Teia de links</h1><p>Assuntos principais conectados às referências e materiais relacionados.</p></div></div>
  <div class="card"><form id="topicForm"><div class="field"><label>Novo assunto principal</label><div class="row"><input id="topicName" maxlength="100" required placeholder="Ex.: Aromaterapia"><button class="btn">Criar assunto</button></div></div></form></div>
  <div class="card"><form id="topicLinkForm"><div class="field"><label>Adicionar link a um assunto</label><select id="topicSelect" required></select></div><div class="row"><div class="field"><label>Título do link</label><input id="topicLinkTitle" required placeholder="Ex.: Guia de segurança"></div><div class="field"><label>Endereço (URL)</label><input id="topicLinkUrl" type="url" required placeholder="https://..."></div></div><button class="btn">Adicionar referência</button></form></div>
- <div class="board-tools"><button class="soft" id="topicVisual">Ver teia visual</button></div><div id="topicVisualWrap" class="board-wrap" hidden><div class="board" id="linkBoard"><svg class="edges" id="linkEdges"></svg><div id="linkNodes"></div></div></div>
+ <div class="board-tools"><strong class="board-label">QUADRO DE CONEXÕES</strong><button class="soft" id="linkCenter">◎ Centralizar</button><button class="soft" id="linkZoomOut">−</button><button class="soft" id="linkZoomIn">＋</button><button class="soft" id="topicVisual">Ocultar quadro</button></div><div id="topicVisualWrap" class="board-wrap"><div class="board" id="linkBoard"><svg class="edges" id="linkEdges"></svg><div id="linkNodes"></div></div></div>
  <div id="topicList" class="link-tree"></div>
 </section>
 <p class="meta" style="text-align:center;margin:18px 0 0">Dados salvos neste navegador • Faça backup regularmente • Sem conta e sem servidor de dados</p>
@@ -161,7 +179,10 @@ document.getElementById('topicForm').onsubmit=e=>{e.preventDefault();let nome=do
 document.getElementById('topicLinkForm').onsubmit=e=>{e.preventDefault();let assunto=data.assuntos.find(x=>x.id===document.getElementById('topicSelect').value),url=safeURL(document.getElementById('topicLinkUrl').value);if(!assunto||!url){alert('Selecione um assunto e informe uma URL http ou https válida.');return}assunto.links.push({id:uid(),titulo:document.getElementById('topicLinkTitle').value.trim(),url});save();e.target.reset();renderTopics()};
 function renderTopics(){let sel=document.getElementById('topicSelect');sel.innerHTML=data.assuntos.map(a=>`<option value="${esc(a.id)}">${esc(a.nome)}</option>`).join('');document.getElementById('topicList').innerHTML=data.assuntos.length?data.assuntos.map(a=>`<div class="topic"><div class="topic-head"><strong>◉ ${esc(a.nome)}</strong><button class="danger small" data-deltopic="${esc(a.id)}">Excluir assunto</button></div><div class="topic-links">${a.links.length?a.links.map(l=>`<div class="link-row"><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.titulo||l.url)}</a><button class="danger small" data-dellink="${esc(a.id)}|${esc(l.id)}">×</button></div>`).join(''):'<span class="meta">Nenhum link associado ainda.</span>'}</div></div>`).join(''):'<div class="empty">Crie um assunto principal, como “Aromaterapia”, e adicione links relacionados.</div>';drawLinkGraph()}
 document.getElementById('topicList').onclick=e=>{let dt=e.target.dataset.deltopic,dl=e.target.dataset.dellink;if(dt&&confirm('Excluir assunto e todos os links associados?')){data.assuntos=data.assuntos.filter(x=>x.id!==dt);save();renderTopics()}if(dl){let [a,l]=dl.split('|'),topic=data.assuntos.find(x=>x.id===a);if(topic){topic.links=topic.links.filter(x=>x.id!==l);save();renderTopics()}}};
-document.getElementById('topicVisual').onclick=()=>{let w=document.getElementById('topicVisualWrap');w.hidden=!w.hidden;if(!w.hidden)drawLinkGraph()};
+document.getElementById('topicVisual').onclick=()=>{let w=document.getElementById('topicVisualWrap');w.hidden=!w.hidden;document.getElementById('topicVisual').textContent=w.hidden?'Mostrar quadro':'Ocultar quadro';if(!w.hidden)drawLinkGraph()};
+document.getElementById('linkZoomIn').onclick=()=>{linkView.scale=Math.min(1.8,linkView.scale*1.15);applyTransform('link')};
+document.getElementById('linkZoomOut').onclick=()=>{linkView.scale=Math.max(.45,linkView.scale/1.15);applyTransform('link')};
+document.getElementById('linkCenter').onclick=()=>{linkView={x:0,y:0,scale:1};applyTransform('link')};
 function drawLinkGraph(){let wrap=document.getElementById('linkNodes'),svg=document.getElementById('linkEdges'),nodes=[];data.assuntos.forEach((a,i)=>{if(!Number.isFinite(a.x))a.x=40+(i%3)*300;if(!Number.isFinite(a.y))a.y=45+Math.floor(i/3)*220;nodes.push(`<div class="node root" data-node="topic:${esc(a.id)}" style="left:${a.x}px;top:${a.y}px"><strong>${esc(a.nome)}</strong><small>Assunto principal · arraste para mover</small></div>`);a.links.forEach((l,j)=>{if(!Number.isFinite(l.x))l.x=a.x+35+(j%2)*205;if(!Number.isFinite(l.y))l.y=a.y+115+Math.floor(j/2)*105;nodes.push(`<div class="node" data-node="ref:${esc(a.id)}:${esc(l.id)}" style="left:${l.x}px;top:${l.y}px;width:165px"><strong>${esc(l.titulo||l.url)}</strong><small>Referência · arraste para mover</small><a href="${esc(l.url)}" target="_blank" rel="noopener" style="font-size:10px;color:#245746">Abrir link ↗</a></div>`)})});wrap.innerHTML=nodes.join('');drawLinkEdgesOnly();applyTransform('link')}
 function drawLinkEdgesOnly(){let svg=document.getElementById('linkEdges');svg.innerHTML=data.assuntos.map(a=>(a.links||[]).map(l=>`<line x1="${a.x+90}" y1="${a.y+75}" x2="${l.x+82}" y2="${l.y}"/>`).join('')).join('')}
 enablePan('topicVisualWrap','link');
@@ -172,6 +193,28 @@ document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0]
 function renderAll(){renderAgendaSetup();renderHome();renderActions();renderFinance();renderNotes();renderTopics();drawMap()}
 renderAll();
 let deferredInstall=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('installBtn').hidden=false});document.getElementById('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('installBtn').hidden=true};
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));
+let appRegistration=null,refreshing=false;
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(refreshing)return;refreshing=true;location.reload()});
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(r=>{appRegistration=r}).catch(console.warn));
+}
+document.getElementById('updateBtn').onclick=async()=>{
+ const b=document.getElementById('updateBtn'),label=b.textContent;b.disabled=true;b.textContent='Verificando…';
+ try{
+  if(!('serviceWorker'in navigator)){alert('Atualização automática indisponível neste navegador.');return}
+  const reg=appRegistration||await navigator.serviceWorker.getRegistration('./');
+  if(!reg){alert('O aplicativo ainda não está preparado para atualização.');return}
+  await reg.update();
+  const activate=worker=>{if(worker)worker.postMessage({type:'SKIP_WAITING'})};
+  if(reg.waiting){activate(reg.waiting);return}
+  if(reg.installing){
+   const worker=reg.installing;
+   worker.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)activate(worker)});
+   return;
+  }
+  alert('O aplicativo já está atualizado.');
+ }catch(err){alert('Não foi possível verificar a atualização. Verifique sua conexão e tente novamente.')}
+ finally{setTimeout(()=>{b.disabled=false;b.textContent=label},1800)}
+};
 </script>
 </body></html>
